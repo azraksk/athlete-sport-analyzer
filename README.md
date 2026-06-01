@@ -12,7 +12,20 @@ A Flask web app that recommends sports based on height, weight, age, sex, and se
 ## Requirements
 
 - Python 3.10+
-- `sport_model.pkl` (~2.2 GB) — **not included** in the repo (GitHub file size limits). Place your trained model file in the `model/` folder.
+- `sport_model.pkl` (~2.2 GB) — **not included** in the repo (GitHub file size limits)
+
+## Downloads
+
+The trained model and Jupyter training notebook are hosted on Google Drive:
+
+**[Download model & training notebook (Google Drive)](https://drive.google.com/drive/folders/1LZZkc3EMFA6QlXv6B9QUwCjjYfnVIFlO)**
+
+| File | Description |
+|------|-------------|
+| `sport_model.pkl` | Trained model — place in `model/sport_model.pkl` |
+| Notebook (`.ipynb`) | Model training code used to build the classifier |
+
+Make sure the Drive folder is shared as **Anyone with the link** so others can download without signing in.
 
 ## Setup
 
@@ -26,7 +39,7 @@ source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Download or copy the model file to:
+Download `sport_model.pkl` from the [Drive folder](https://drive.google.com/drive/folders/1LZZkc3EMFA6QlXv6B9QUwCjjYfnVIFlO) and place it at:
 
 ```
 model/sport_model.pkl
