@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sporcu Analiz Sistemi</title>
+    <title>Athlete Sport Analyzer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,54 +17,54 @@
 
     <header class="header">
         <div class="logo">🏅</div>
-        <h1>Sporcu Analiz Sistemi</h1>
-        <p>Fiziksel özelliklerinize göre size en uygun sporları keşfedin.</p>
+        <h1>Athlete Sport Analyzer</h1>
+        <p>Discover the sports that best match your physical profile.</p>
     </header>
 
     <section class="card">
-        <h2 class="card-title">Bilgileriniz</h2>
+        <h2 class="card-title">Your details</h2>
         <form method="POST" action="/predict" class="form">
 
             <div class="grid">
                 <label class="field">
-                    <span>Boy (cm)</span>
+                    <span>Height (cm)</span>
                     <input name="height" type="number" placeholder="175" min="100" max="250" required>
                 </label>
                 <label class="field">
-                    <span>Kilo (kg)</span>
+                    <span>Weight (kg)</span>
                     <input name="weight" type="number" placeholder="70" min="30" max="200" required>
                 </label>
                 <label class="field">
-                    <span>Yaş</span>
+                    <span>Age</span>
                     <input name="age" type="number" placeholder="22" min="5" max="100" required>
                 </label>
                 <label class="field">
-                    <span>Cinsiyet</span>
+                    <span>Sex</span>
                     <select name="sex" required>
-                        <option value="Erkek">Erkek</option>
-                        <option value="Kadın">Kadın</option>
+                        <option value="Erkek">Male</option>
+                        <option value="Kadın">Female</option>
                     </select>
                 </label>
             </div>
 
             <label class="field field-full">
-                <span>Mevsim tercihi</span>
+                <span>Season preference</span>
                 <select name="season" required>
-                    <option value="Yaz">Yaz</option>
-                    <option value="Kış">Kış</option>
+                    <option value="Yaz">Summer</option>
+                    <option value="Kış">Winter</option>
                 </select>
             </label>
 
-            <button type="submit">Analiz Et</button>
+            <button type="submit">Analyze</button>
         </form>
     </section>
 
     {% if best_group %}
     <section class="result-card">
-        <p class="result-label">Önerilen grup</p>
+        <p class="result-label">Recommended group</p>
         <h2 class="group-name">{{ best_group }}</h2>
         <div class="confidence">
-            <span>Güven skoru</span>
+            <span>Confidence score</span>
             <strong>%{{ best_group_conf }}</strong>
         </div>
         <div class="confidence-bar" role="presentation">
@@ -75,7 +75,7 @@
 
     {% if results %}
     <section class="results-card">
-        <h3 class="results-title">Önerilen sporlar</h3>
+        <h3 class="results-title">Recommended sports</h3>
         <ul class="sport-list">
             {% for r in results %}
             <li class="sport-item">
