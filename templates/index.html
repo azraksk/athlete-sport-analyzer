@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sporcu Analiz Sistemi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<main class="container">
+
+    <header class="header">
+        <div class="logo">🏅</div>
+        <h1>Sporcu Analiz Sistemi</h1>
+        <p>Fiziksel özelliklerinize göre size en uygun sporları keşfedin.</p>
+    </header>
+
+    <section class="card">
+        <h2 class="card-title">Bilgileriniz</h2>
+        <form method="POST" action="/predict" class="form">
+
+            <div class="grid">
+                <label class="field">
+                    <span>Boy (cm)</span>
+                    <input name="height" type="number" placeholder="175" min="100" max="250" required>
+                </label>
+                <label class="field">
+                    <span>Kilo (kg)</span>
+                    <input name="weight" type="number" placeholder="70" min="30" max="200" required>
+                </label>
+                <label class="field">
+                    <span>Yaş</span>
+                    <input name="age" type="number" placeholder="22" min="5" max="100" required>
+                </label>
+                <label class="field">
+                    <span>Cinsiyet</span>
+                    <select name="sex" required>
+                        <option value="Erkek">Erkek</option>
+                        <option value="Kadın">Kadın</option>
+                    </select>
+                </label>
+            </div>
+
+            <label class="field field-full">
+                <span>Mevsim tercihi</span>
+                <select name="season" required>
+                    <option value="Yaz">Yaz</option>
+                    <option value="Kış">Kış</option>
+                </select>
+            </label>
+
+            <button type="submit">Analiz Et</button>
+        </form>
+    </section>
+
+    {% if best_group %}
+    <section class="result-card">
+        <p class="result-label">Önerilen grup</p>
+        <h2 class="group-name">{{ best_group }}</h2>
+        <div class="confidence">
+            <span>Güven skoru</span>
+            <strong>%{{ best_group_conf }}</strong>
+        </div>
+        <div class="confidence-bar" role="presentation">
+            <div class="confidence-fill" data-pct="{{ best_group_conf }}"></div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if results %}
+    <section class="results-card">
+        <h3 class="results-title">Önerilen sporlar</h3>
+        <ul class="sport-list">
+            {% for r in results %}
+            <li class="sport-item">
+                <div class="sport-row">
+                    <span class="sport-rank">{{ loop.index }}</span>
+                    <span class="sport-name">{{ r.sport }}</span>
+                    <span class="sport-pct">{{ r.prob }}%</span>
+                </div>
+                <div class="bar">
+                    <div class="fill" data-pct="{{ r.prob }}"></div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+</main>
+
+{% if best_group or results %}
+<script>
+    document.querySelectorAll('[data-pct]').forEach(function (el) {
+        el.style.width = el.dataset.pct + '%';
+    });
+</script>
+{% endif %}
+
+</body>
+</html>
