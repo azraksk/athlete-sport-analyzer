@@ -1,24 +1,24 @@
-# Sporcu Analiz Sistemi
+# Athlete Sport Analyzer
 
-Boy, kilo, yaş, cinsiyet ve mevsim bilgilerine göre size en uygun sporları öneren bir Flask web uygulamasıdır. Hiyerarşik makine öğrenmesi modeli (grup + spor sınıflandırıcıları) kullanır.
+A Flask web app that recommends sports based on height, weight, age, sex, and season preference. It uses a hierarchical machine learning pipeline (sport group + per-group sport classifiers).
 
-## Özellikler
+## Features
 
-- Web arayüzü üzerinden hızlı analiz
-- Önce spor **grubu**, ardından en uygun **5 spor** önerisi
-- Her öneri için güven / olasılık yüzdesi
-- Karanlık tema, mobil uyumlu arayüz
+- Fast analysis through a web UI
+- Suggests a sport **group** first, then the top **5 sports**
+- Confidence / probability percentage for each recommendation
+- Dark theme, mobile-friendly interface
 
-## Gereksinimler
+## Requirements
 
 - Python 3.10+
-- `sport_model.pkl` dosyası (~2,2 GB) — depoda **yer almaz** (GitHub boyut sınırı). Kendi eğittiğiniz veya size verilen dosyayı `model/` klasörüne koyun.
+- `sport_model.pkl` (~2.2 GB) — **not included** in the repo (GitHub file size limits). Place your trained model file in the `model/` folder.
 
-## Kurulum
+## Setup
 
 ```bash
-git clone https://github.com/azraksk/sporcuanalizsistemi.git
-cd sporcuanalizsistemi
+git clone https://github.com/azraksk/athlete-sport-analyzer.git
+cd athlete-sport-analyzer
 
 python3 -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
@@ -26,34 +26,34 @@ source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Model dosyasını indirip proje kökünde şu konuma yerleştirin:
+Download or copy the model file to:
 
 ```
 model/sport_model.pkl
 ```
 
-## Çalıştırma
+## Run
 
 ```bash
 source venv/bin/activate
 python app.py
 ```
 
-Tarayıcıda: [http://127.0.0.1:5000](http://127.0.0.1:5000)
+Open in your browser: [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
-## Kullanım
+## Usage
 
-1. Boy (cm), kilo (kg) ve yaş girin.
-2. Cinsiyet ve mevsim tercihini seçin.
-3. **Analiz Et** ile sonuçları görün.
+1. Enter height (cm), weight (kg), and age.
+2. Select sex and season preference.
+3. Click **Analyze** to see results.
 
-## Proje yapısı
+## Project structure
 
 ```
-sporcuanalizsistemi/
-├── app.py              # Flask uygulaması ve tahmin mantığı
+athlete-sport-analyzer/
+├── app.py              # Flask app and prediction logic
 ├── model/
-│   └── sport_model.pkl # Eğitilmiş model (siz ekleyeceksiniz)
+│   └── sport_model.pkl # Trained model (you provide this)
 ├── templates/
 │   └── index.html
 ├── static/
@@ -61,14 +61,14 @@ sporcuanalizsistemi/
 └── requirements.txt
 ```
 
-## Model notu
+## Model note
 
-Model `scikit-learn 1.6.1` ile kaydedilmiş olabilir; farklı sürümlerde uyarı görülebilir. Tahminler beklenmedik görünürse:
+The model may have been saved with `scikit-learn 1.6.1`. You might see version warnings on load. If predictions look wrong:
 
 ```bash
 pip install scikit-learn==1.6.1
 ```
 
-## Lisans
+## License
 
-Bu proje eğitim / kişisel kullanım içindir. Model ve veri seti hakları size aittir; paylaşmadan önce lisans koşullarını kontrol edin.
+For educational / personal use. You are responsible for model and dataset rights before redistribution.
